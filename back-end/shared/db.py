@@ -5,6 +5,10 @@ import boto3
 from botocore.exceptions import ClientError
 
 
+
+#SUGERENCIA: SE ACEPTAN SUGERENCIAS TAMBIÉN
+
+
 def _now_iso() -> str:
     return datetime.now(timezone.utc).isoformat()
 
@@ -59,7 +63,7 @@ def mark_order_paid(
     table_name: str | None = None,
 ) -> dict:
     """
-    Cambia una orden de PENDING a PAID de forma idempotente.
+    Provisional para una orden de PENDING a PAID de forma idempotente.
     Si el webhook llega repetido o ya se cobró, no duplica estados ni recibos.
     """
     table = get_table(table_name)
@@ -126,7 +130,7 @@ def list_orders(
 
 
 def calculate_summary(orders: list[dict], date_str: str | None = None) -> dict:
-    """Calcula métricas de órdenes pagadas, pendientes y totales."""
+    """Provisional para calcular las métricas de órdenes pagadas, pendientes y totales."""
     filtered = orders
     if date_str:
         filtered = [o for o in orders if str(o.get("date", "")) == date_str]
